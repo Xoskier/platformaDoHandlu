@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><title>Panel Gracza</title></head>
+<body>
+    <p><a href="/market">Idź na Rynek</a> | <a href="/logout">Wyloguj</a></p>
+    <h1>Witaj, <%= user.username %>! (Portfel: <%= user.balance %> zł)</h1>
+
+    <h2>Twój Ekwipunek</h2>
+    <ul>
+        <% inventoryItems.forEach(function(item) { %>
+            <li><%= item.name %> 
+                <input type="number" id="price-<%= item.id %>" placeholder="Cena">
+                <button onclick="listOnMarket(<%= item.id %>)">Wystaw na rynek</button>
+            </li>
+        <% }); %>
+    </ul>
+
+    <script>
+        async function listOnMarket(itemId) {
+            const price = document.getElementById('price-' + itemId).value;
+            const res = await fetch('/api/trade/list', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ itemId, price })
+            });
+            if(res.ok) window.location.reload(); else alert((await res.json()).error);
+        }
+    </script>
+</body>
+</html>

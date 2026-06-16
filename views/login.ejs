@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Market - Start</title>
+</head>
+<body>
+    <h1>Platforma Handlowa</h1>
+    <div id="msg" style="color: red; font-weight: bold;"></div>
+
+    <hr>
+
+    <h3>Zaloguj się</h3>
+    <input type="text" id="log-username" placeholder="Login">
+    <input type="password" id="log-password" placeholder="Hasło">
+    <button onclick="login()">Zaloguj</button>
+
+    <hr>
+
+    <h3>Zarejestruj nowe konto</h3>
+    <input type="text" id="reg-username" placeholder="Wymyśl login">
+    <input type="password" id="reg-password" placeholder="Wymyśl hasło">
+    <button onclick="register()">Zarejestruj</button>
+
+    <script>
+        async function login() {
+            const u = document.getElementById('log-username').value;
+            const p = document.getElementById('log-password').value;
+            const res = await fetch('/api/users/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: u, password: p })
+            });
+            const data = await res.json();
+            if(res.ok) window.location.href = '/dashboard';
+            else document.getElementById('msg').innerText = data.error;
+        }
+
+        async function register() {
+            const u = document.getElementById('reg-username').value;
+            const p = document.getElementById('reg-password').value;
+            const res = await fetch('/api/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: u, password: p })
+            });
+            const data = await res.json();
+            if(res.ok) {
+                document.getElementById('msg').style.color = 'green';
+                document.getElementById('msg').innerText = 'Konto założone! Możesz się teraz zalogować wyżej.';
+            }
+            else {
+                document.getElementById('msg').style.color = 'red';
+                document.getElementById('msg').innerText = data.error;
+            }
+        }
+    </script>
+</body>
+</html>

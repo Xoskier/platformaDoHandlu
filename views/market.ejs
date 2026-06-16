@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><title>Rynek</title></head>
+<body>
+    <h1>Rynek</h1>
+    <a href="/dashboard">Wróć do Panelu</a>
+    <ul>
+        <% items.forEach(function(item) { %>
+            <li><%= item.name %> - Cena: <%= item.price %> zł 
+                <button onclick="buyItem(<%= item.id %>)">Kup teraz</button>
+            </li>
+        <% }); %>
+    </ul>
+
+    <script>
+        async function buyItem(itemId) {
+            const res = await fetch('/api/trade/buy', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ itemId })
+            });
+            if(res.ok) window.location.reload(); else alert((await res.json()).error);
+        }
+    </script>
+</body>
+</html>
